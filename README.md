@@ -32,11 +32,19 @@ into upstream:
 | Change | Why it's needed |
 |--------|----------------|
 | `paste_resolved` actor + parser | Per-item paste with explicit `from`/`to`/`overwrite`/`replace` — not possible with the existing `ya.emit("paste")`. |
-| `file_copy_one` / `file_cut_one` | Scheduler methods that accept individual source/destination URLs with a `replace` flag. |
+| `file_copy_one` / `file_move_one` | Scheduler methods that accept individual source/destination URLs with a `replace` flag. |
 | `ya.pick({ title=, items= })` | Exposes the existing pick dialog to Lua plugins (was internal-only). |
 | `PickCfg::with_title()` | Lets `ya.pick()` override the dialog title. |
 
-Build yazi from the fork:
+Install the fork's nightly binary (static musl, x86_64/aarch64), this plugin,
+the plugins/flavors it is used with, and a ready-made configuration — works on
+Arch and Ubuntu — in one command:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/chodak166/paste-dialog.yazi/main/install.sh | sh
+```
+
+Or build from source:
 
 ```sh
 git clone https://github.com/chodak166/yazi.git
